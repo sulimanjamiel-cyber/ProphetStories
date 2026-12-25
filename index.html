@@ -283,7 +283,7 @@ function home(){
   app.innerHTML=`<header class="hero">${HERO}<div class="t"><h1>قصص الأنبياء للأطفال</h1><p>اقرأ من الكتاب، ثم العب واجمع النجوم</p></div></header>
   <div class="w"><div class="tot"><span>⭐ نجومي: ${ar(all)} من ${ar(mx)}</span><button class="ib" data-mute="1" aria-label="الصوت">${P.mute?'🔇':'🔊'}</button></div>
   ${STORIES.map((s,i)=>{const d=s.st.filter(t=>P.s[t.id]).length;return `<button class="sc" data-go="${i}">${ART[s.id]}<div><h2>${s.title}</h2><small>صفحات ${s.pg} · أنهيت ${ar(d)} من ${ar(s.st.length)} محطة</small><div class="pb"><i style="width:${d/s.st.length*100}%"></i></div></div></button>`}).join('')}</div>
-  <footer class="foot">الأسئلة من كتاب «قصص الأنبياء للأطفال»، إعداد: مسعد حسين محمد<br>مع تحيات سليمان جميل <bdi dir="ltr">0097451085117</bdi><br><button class="lnk" data-reset="1">ابدأ من جديد</button></footer>`;
+  <footer class="foot">الأسئلة من كتاب «قصص الأنبياء للأطفال»<br>تأليف: مسعد حسين محمد<br>إعداد: سليمان جميل <bdi dir="ltr">0097451085117</bdi><br><button class="lnk" data-reset="1">ابدأ من جديد</button></footer>`;
   bind({go:i=>map(+i),mute:()=>{P.mute=!P.mute;save();home()},reset:(v,e)=>{if(e.dataset.ok){P.s={};save();home()}else{e.dataset.ok=1;e.textContent='اضغط مرة ثانية لمسح كل النجوم'}}});top_()}
 function map(i){
   const s=STORIES[i],open=k=>k===0||P.s[s.st[k-1].id],done=s.st.every(t=>P.s[t.id]);let now=s.st.findIndex(t=>!P.s[t.id]);
