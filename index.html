@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>قصص الأنبياء</title>
+<title>قصص الأنبياء للأطفال</title>
 <meta name="author" content="سليمان جميل">
-<meta name="description" content="إعداد سليمان جميل&#10;اقرأ من الكتاب، ثم العب واجمع النجوم">
+<meta name="description" content="إعداد سليمان جميل. اقرأ من الكتاب، ثم العب واجمع النجوم">
 <meta property="og:type" content="website"><meta property="og:locale" content="ar_AR">
-<meta property="og:title" content="قصص الأنبياء"><meta property="og:description" content="إعداد سليمان جميل&#10;اقرأ من الكتاب، ثم العب واجمع النجوم">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="قصص الأنبياء"><meta name="twitter:description" content="إعداد سليمان جميل&#10;اقرأ من الكتاب، ثم العب واجمع النجوم">
+<meta property="og:title" content="قصص الأنبياء للأطفال"><meta property="og:description" content="إعداد سليمان جميل. اقرأ من الكتاب، ثم العب واجمع النجوم">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="قصص الأنبياء للأطفال"><meta name="twitter:description" content="إعداد سليمان جميل. اقرأ من الكتاب، ثم العب واجمع النجوم">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Readex+Pro:wght@400;500;600&display=swap">
 <style>
 @font-face{font-family:"Two Sudan";src:url(data:font/ttf;base64,AAEAAAAKAIAAAwAgT1MvMmwJSfwAAAEoAAAAYGNtYXAADAa1AAABkAAAADRnbHlmBTYZHwAAAcwAAACMaGVhZC/X7FIAAACsAAAANmhoZWEFlQEyAAAA5AAAACRobXR4A/wAWgAAAYgAAAAIbG9jYQBGAAAAAAHEAAAABm1heHAABAA0AAABCAAAACBuYW1lndiXGwAAAlgAAABmcG9zdAAZAAAAAALAAAAAJgABAAAAAQAAE7i9fV8PPPUAAQPoAAAAAOdT1GAAAAAA51PUYABg//MBuwK/AAAAAwACAAAAAAAAAAEAAAOE/tQAAAIIAFoAUwG1AAEAAAAAAAAAAAAAAAAAAAACAAEAAAACADIAAQAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwH+AZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAPz8/PwAABmIGYgOE/tQAAAOEASwAAAAAAAAAAAAAAAAAAAAgAAAB9AAAAggAWgAAAAIAAAADAAAAFAADAAEAAAAUAAQAIAAAAAQABAABAAAGYv//AAAGYv//+Z8AAQAAAAAAAAAAAEYAAAABAGD/8wG7Ar8AMQAAExMXFw8ELwQDJzU/AzMfBDM/BTMfAxUPBiMnJ9VAHgEDBwsNDQ4LCQUfRhkFCAsODg0LCCgyKSEMBQgMDQ4NCggEDwUHNwkLC0sPDQHh/siCDQ4LCAUBAwcKDYMBVKIODQsIBAUJC1smIEMNCggEBQgMDQ5QDAs3BwQBAgcAAAAABAA2AAEAAAAAAAEACQAAAAEAAAAAAAIABwAJAAMAAQQJAAEAEgAQAAMAAQQJAAIADgAiVHdvIFN1ZGFuUmVndWxhcgBUAHcAbwAgAFMAdQBkAGEAbgBSAGUAZwB1AGwAYQByAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAFQAA);unicode-range:U+0662}
@@ -280,7 +280,7 @@ const HERO=`<svg viewBox="0 0 600 330" preserveAspectRatio="xMidYMax slice" aria
 const bind=(m)=>{for(const k in m)app.querySelectorAll(`[data-${k}]`).forEach(e=>e.onclick=()=>m[k](e.dataset[k],e))};
 function home(){
   const all=STORIES.reduce((a,s)=>a+sum(s),0),mx=STORIES.reduce((a,s)=>a+s.st.length*3,0);
-  app.innerHTML=`<header class="hero">${HERO}<div class="t"><h1>رحلة قصص الأنبياء</h1><p>اقرأ من الكتاب، ثم العب واجمع النجوم</p></div></header>
+  app.innerHTML=`<header class="hero">${HERO}<div class="t"><h1>قصص الأنبياء للأطفال</h1><p>اقرأ من الكتاب، ثم العب واجمع النجوم</p></div></header>
   <div class="w"><div class="tot"><span>⭐ نجومي: ${ar(all)} من ${ar(mx)}</span><button class="ib" data-mute="1" aria-label="الصوت">${P.mute?'🔇':'🔊'}</button></div>
   ${STORIES.map((s,i)=>{const d=s.st.filter(t=>P.s[t.id]).length;return `<button class="sc" data-go="${i}">${ART[s.id]}<div><h2>${s.title}</h2><small>صفحات ${s.pg} · أنهيت ${ar(d)} من ${ar(s.st.length)} محطة</small><div class="pb"><i style="width:${d/s.st.length*100}%"></i></div></div></button>`}).join('')}</div>
   <footer class="foot">الأسئلة من كتاب «قصص الأنبياء للأطفال»، إعداد: مسعد حسين محمد<br>مع تحيات سليمان جميل <bdi dir="ltr">0097451085117</bdi><br><button class="lnk" data-reset="1">ابدأ من جديد</button></footer>`;
